@@ -29,7 +29,7 @@ The flake provides `packages.${system}."version"` for all available versions.
     inputs:
     let
       system = "x86_64-linux";
-      pkgs = import inputs.nixpkgs { inherit system; };
+      pkgs = inputs.nixpkgs.legacyPackages.${system};
       bun = inputs.bun.packages.${system};
     in
     {
