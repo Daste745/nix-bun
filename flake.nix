@@ -12,7 +12,7 @@
         "x86_64-darwin"
         "x86_64-linux"
       ];
-      eachSystem = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
+      eachSystem = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
       packages = eachSystem (pkgs: import ./default.nix { inherit pkgs; });
