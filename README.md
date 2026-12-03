@@ -13,12 +13,12 @@ Bun is built for the following systems. All are available in nix-bun:
 
 ### flake.nix
 
-When using flakes, you can access all versions via `packages.${system}."version"`.
+The flake provides `packages.${system}."version"` for all available versions.
 
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     bun = {
       url = "github:Daste745/nix-bun";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,9 +43,9 @@ When using flakes, you can access all versions via `packages.${system}."version"
 
 ### shell.nix (without flakes)
 
-Without flakes, import nix-bun using nixpkgs for the target system. All versions are available as toplevel attributes of `default.nix`'s output.
+Import nix-bun using nixpkgs for the target system. All versions are available as toplevel attributes of `default.nix`'s output.
 
-This can be combined with [npins](https://github.com/andir/npins) or [niv](https://github.com/nmattia/niv) for more convenient flake-less dependency pinning.
+Combine this with [npins](https://github.com/andir/npins), [niv](https://github.com/nmattia/niv) or [tack](https://github.com/manic-systems/tack) for flake-less dependency pinning.
 
 ```nix
 {
